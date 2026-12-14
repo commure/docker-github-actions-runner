@@ -11,7 +11,7 @@ permissions:
 jobs:
   create-release:
     name: Create Release
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     steps:
     - name: Checkout code
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -27,7 +27,7 @@ jobs:
         prerelease: false
 
   ubuntu_latest_tag:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     needs: create-release
     steps:
       - name: Copy Repo Files
@@ -73,7 +73,7 @@ jobs:
               .
 
   ubuntu_tag:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     needs: create-release
     strategy:
       matrix:
@@ -122,7 +122,7 @@ jobs:
               --cache-to type=gha,mode=max \
               .
   debian_tag:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     strategy:
       matrix:
         release: [bookworm, sid]

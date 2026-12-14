@@ -16,7 +16,7 @@ permissions:
 
 jobs:
   ubuntu_tests:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     strategy:
       matrix:
         release: [jammy, focal, noble]
@@ -128,7 +128,7 @@ jobs:
             fi
 
   debian_tests:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     strategy:
       matrix:
         release: [bookworm, sid]
@@ -231,7 +231,7 @@ jobs:
             ${GH_RUNNER_IMAGE} 10
 
   ubuntu_latest_deploy:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     needs: ubuntu_tests
     steps:
       - name: Copy Repo Files
@@ -275,7 +275,7 @@ jobs:
               .
 
   ubuntu_deploy:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     needs: ubuntu_tests
     strategy:
       matrix:
@@ -323,7 +323,7 @@ jobs:
               .
 
   debian_deploy:
-    runs-on: ubuntu-latest
+    runs-on: commure-rops-4c8g
     needs: debian_tests
     strategy:
       matrix:
